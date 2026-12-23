@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* 동전 뒤집기 애니메이션 */
+@keyframes coinFlipSingle {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: rotateY(720deg) scale(1.15);
+  }
+  100% {
+    transform: rotateY(1440deg) scale(1);
+  }
+}
+
+@keyframes coinFlipFast {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: rotateY(360deg) scale(1.05);
+  }
+  100% {
+    transform: rotateY(720deg) scale(1);
+  }
+}
+
+.animate-coin-flip {
+  animation: coinFlipSingle 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+
+.animate-coin-flip-fast {
+  animation: coinFlipFast 0.15s linear infinite;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+
+/* 주사위 굴리기 애니메이션 */
+@keyframes diceRollSingle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(180deg) scale(1.15) translateY(-10px);
+  }
+  50% {
+    transform: rotate(360deg) scale(1.2) translateY(5px);
+  }
+  75% {
+    transform: rotate(540deg) scale(1.1) translateY(-5px);
+  }
+  100% {
+    transform: rotate(720deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes diceRollFast {
+  0% {
+    transform: rotate(0deg) scale(1.05);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.05);
+  }
+}
+
+.animate-dice-roll {
+  animation: diceRollSingle 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-dice-roll-fast {
+  animation: diceRollFast 0.12s linear infinite;
 }
